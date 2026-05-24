@@ -6,7 +6,13 @@ import cs214.webapp.UserId
 import scala.util.{Failure, Success, Try}
 
 /** Stores all information about the current game. */
-type TicTacToeState = Unit // Change this type to hold actual information (use an enum, class, …)
+
+enum TicTacToeStateEnum :
+  case PlayingState(board :Board,playerX: UserId, playerY: UserId,xTurn: Boolean)
+
+type TicTacToeState = TicTacToeStateEnum 
+
+// Change this type to hold actual information (use an enum, class, …)
 
 /** There is only one event in tic-tac-toe: clicking a cell. */
 enum TicTacToeEvent:
@@ -22,9 +28,26 @@ enum TicTacToeView:
   case Finished(winner: Option[UserId])
 
 // Change this class definition to store board states.
-case class Board():
+case class Board(matrix: Vector[Vector[Option[UserId]]]):
+
+      
   /** Get the value in the cell at (r, c). */
+  def this() = {
+    this((0 to 2).map(_ =>(0 to 2).map(_=>None).toVector).toVector);
+  }
+
   def apply(r: Int, c: Int): Option[UserId] =
-    require(???) // Add an appropriate precondition
-    ???
+    require(r>=0 && r<3 &&c>=0 &&c<3) // Add an appropriate precondition
+    matrix(r)(c)
+  def update(r: Int, c: Int, u: UserId) : Board =
+    require(r>=0 && r<3 &&c>=0 &&c<3)
+    val b2 = matrix.updated(r,matrix(r).updated(c,Some(u)))
+    Board(b2)
+
+  
+    
+    
+
+
+    
 

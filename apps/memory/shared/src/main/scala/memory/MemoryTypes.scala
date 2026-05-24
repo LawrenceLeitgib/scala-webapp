@@ -71,4 +71,14 @@ enum MemoryEvent:
   /** Flips selected cards. */
   case FlipSelected
 
-type MemoryState = Unit // Change this!
+
+enum MemoryStateEnum :
+  case PlayingState(
+    board :Vector[Card],
+    selected: Seq[Int],
+    faceUp: Seq[Int],
+    alreadyMatched: Set[Int],
+    scoresView: ScoresView,
+    users: Seq[UserId],
+    turn: Int)
+type MemoryState = MemoryStateEnum
